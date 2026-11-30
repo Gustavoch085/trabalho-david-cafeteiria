@@ -244,7 +244,7 @@ private fun FormularioPedido(
             isError = form.erroCliente != null,
             supportingText = form.erroCliente?.let { erro -> { Text(erro) } },
             singleLine = true,
-            keyboardOptions = if (form.entrega) proximo else proximo.copy(imeAction = ImeAction.Done),
+            keyboardOptions = proximo.copy(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { foco.clearFocus() }),
             modifier = Modifier.fillMaxWidth(),
         )
@@ -252,12 +252,18 @@ private fun FormularioPedido(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
                 selected = !form.entrega,
-                onClick = { aoAlterarEntrega(false) },
+                onClick = {
+                    foco.clearFocus()
+                    aoAlterarEntrega(false)
+                },
                 label = { Text("Retirar no balcão") },
             )
             FilterChip(
                 selected = form.entrega,
-                onClick = { aoAlterarEntrega(true) },
+                onClick = {
+                    foco.clearFocus()
+                    aoAlterarEntrega(true)
+                },
                 label = { Text("Entrega") },
             )
         }

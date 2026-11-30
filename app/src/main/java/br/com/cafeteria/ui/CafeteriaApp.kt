@@ -125,7 +125,8 @@ fun CafeteriaApp(
             if (rotaAtual == Rotas.CARDAPIO) {
                 ExtendedFloatingActionButton(
                     onClick = { navController.navigate(Rotas.NOVO_PRODUTO) { launchSingleTop = true } },
-                    icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                    // O leitor de tela lê a descrição do ícone, não o texto do botão.
+                    icon = { Icon(Icons.Filled.Add, contentDescription = "Novo produto") },
                     text = { Text("Novo produto") },
                 )
             }
