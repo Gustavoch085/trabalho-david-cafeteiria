@@ -140,3 +140,9 @@ São 38 testes unitários em `app/src/test`, que rodam sem emulador:
 ```bash
 ./gradlew testDebugUnitTest
 ```
+
+## Uso de inteligência artificial
+
+Este projeto foi desenvolvido com o auxílio de uma ferramenta de inteligência artificial, usada como assistente de programação na escrita do código, dos testes e desta documentação.
+
+A ferramenta não definiu o projeto sozinha. A escolha do tema, os requisitos (tirados da rubrica da disciplina) e as decisões sobre o que entregar vieram de quem assina o trabalho, que responde pelo resultado e apresenta e explica o código na avaliação, em especial os trechos de alta performance listados acima.
