@@ -2,11 +2,22 @@
 
 Aplicativo Android de pedidos para uma cafeteria, feito como projeto da AV2 da disciplina **Códigos de Alta Performance**.
 
+## Integrantes
+
+Trabalho em grupo:
+
+| Nome | Matrícula |
+| --- | --- |
+| Carlos Henrique Costa dos Reis Filho | 56054274 |
+| Francisco Miguel Peixoto Albuquerque | 56054509 |
+| Gustavo Chaves Sampaio | 56054304 |
+| Maria Luane Silva de Oliveira | 56054637 |
+
 O atendente monta o pedido a partir do cardápio, informa o cliente (retirada no balcão ou entrega com busca de endereço pelo CEP) e o pedido fica salvo no histórico do aparelho.
 
-| Cardápio | Carrinho | Pedidos | Novo produto |
-| --- | --- | --- | --- |
-| ![Cardápio](docs/telas/cardapio.png) | ![Carrinho](docs/telas/carrinho.png) | ![Pedidos](docs/telas/pedidos.png) | ![Novo produto](docs/telas/novo_produto.png) |
+| Cardápio | Carrinho | Pedidos | Novo produto | Créditos |
+| --- | --- | --- | --- | --- |
+| ![Cardápio](docs/telas/cardapio.png) | ![Carrinho](docs/telas/carrinho.png) | ![Pedidos](docs/telas/pedidos.png) | ![Novo produto](docs/telas/novo_produto.png) | ![Créditos](docs/telas/creditos.png) |
 
 ## Funcionalidades
 
@@ -16,6 +27,7 @@ O atendente monta o pedido a partir do cardápio, informa o cliente (retirada no
 - **Histórico de pedidos**: lista dos pedidos com itens, total, data e resumo de vendas. É possível excluir um pedido.
 - **Cadastro de produto**: tela para incluir produto novo no cardápio (e excluir pelo menu do card).
 - **Validações**: nome vazio, CEP incompleto, endereço sem rua/número, preço inválido ou zerado, carrinho vazio. Nenhuma delas fecha o app; o campo fica destacado com a mensagem do erro.
+- **Créditos**: tela com os nomes e as matrículas dos integrantes do grupo, aberta pelo ícone de informação na barra superior.
 - Funciona sem internet: se a ViaCEP não responder, o app avisa e deixa preencher o endereço manualmente.
 
 ## Como executar
@@ -68,6 +80,7 @@ app/src/main/java/br/com/cafeteria/
 │   ├── carrinho/                tela + ViewModel
 │   ├── pedidos/                 tela + ViewModel
 │   ├── produto/                 tela + ViewModel
+│   ├── creditos/                tela com os integrantes do grupo
 │   ├── componentes/             componentes reutilizados
 │   └── theme/                   cores do app
 └── util/                        formatação de moeda e texto
@@ -145,4 +158,4 @@ São 38 testes unitários em `app/src/test`, que rodam sem emulador:
 
 Este projeto foi desenvolvido com o auxílio de uma ferramenta de inteligência artificial, usada como assistente de programação na escrita do código, dos testes e desta documentação.
 
-A ferramenta não definiu o projeto sozinha. A escolha do tema, os requisitos (tirados da rubrica da disciplina) e as decisões sobre o que entregar vieram de quem assina o trabalho, que responde pelo resultado e apresenta e explica o código na avaliação, em especial os trechos de alta performance listados acima.
+A ferramenta não definiu o projeto sozinha. A escolha do tema, os requisitos (tirados da rubrica da disciplina) e as decisões sobre o que entregar vieram do grupo, que responde pelo resultado e apresenta e explica o código na avaliação, em especial os trechos de alta performance listados acima.
