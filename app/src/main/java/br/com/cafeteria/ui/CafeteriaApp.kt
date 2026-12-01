@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -41,6 +42,7 @@ import androidx.navigation.compose.rememberNavController
 import br.com.cafeteria.R
 import br.com.cafeteria.ui.cardapio.CardapioScreen
 import br.com.cafeteria.ui.carrinho.CarrinhoScreen
+import br.com.cafeteria.ui.creditos.CreditosScreen
 import br.com.cafeteria.ui.pedidos.PedidosScreen
 import br.com.cafeteria.ui.produto.NovoProdutoScreen
 import kotlinx.coroutines.launch
@@ -50,12 +52,16 @@ object Rotas {
     const val CARRINHO = "carrinho"
     const val PEDIDOS = "pedidos"
     const val NOVO_PRODUTO = "novo_produto"
+    const val CREDITOS = "creditos"
 }
+
+private val TELAS_SECUNDARIAS = setOf(Rotas.NOVO_PRODUTO, Rotas.CREDITOS)
 
 private fun tituloDa(rota: String?): String = when (rota) {
     Rotas.CARRINHO -> "Carrinho"
     Rotas.PEDIDOS -> "Pedidos"
     Rotas.NOVO_PRODUTO -> "Novo produto"
+    Rotas.CREDITOS -> "Créditos"
     else -> "Cardápio"
 }
 
@@ -76,6 +82,7 @@ fun CafeteriaApp(
     val navController = rememberNavController()
     val entradaAtual by navController.currentBackStackEntryAsState()
     val rotaAtual = entradaAtual?.destination?.route
+    val telaSecundaria = rotaAtual in TELAS_SECUNDARIAS
     val itensNoCarrinho by principalViewModel.itensNoCarrinho.collectAsStateWithLifecycle()
 
     val temaEscuro = isSystemInDarkTheme()
@@ -99,9 +106,18 @@ fun CafeteriaApp(
             TopAppBar(
                 title = { Text(tituloDa(rotaAtual)) },
                 navigationIcon = {
-                    if (rotaAtual == Rotas.NOVO_PRODUTO) {
+                    if (telaSecundaria) {
                         IconButton(onClick = { navController.navigateUp() }) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Voltar")
+                        }
+                    }
+                },
+                actions = {
+                    if (!telaSecundaria) {
+                        IconButton(
+                            onClick = { navController.navigate(Rotas.CREDITOS) { launchSingleTop = true } },
+                        ) {
+                            Icon(Icons.Filled.Info, contentDescription = "Créditos")
                         }
                     }
                 },
@@ -109,11 +125,12 @@ fun CafeteriaApp(
                     containerColor = corDaBarra,
                     titleContentColor = corDoTitulo,
                     navigationIconContentColor = corDoTitulo,
+                    actionIconContentColor = corDoTitulo,
                 ),
             )
         },
         bottomBar = {
-            if (rotaAtual != Rotas.NOVO_PRODUTO) {
+            if (!telaSecundaria) {
                 BarraInferior(
                     rotaAtual = rotaAtual,
                     itensNoCarrinho = itensNoCarrinho,
@@ -165,6 +182,9 @@ fun CafeteriaApp(
                     },
                     aoMostrarMensagem = mostrarMensagem,
                 )
+            }
+            composable(Rotas.CREDITOS) {
+                CreditosScreen()
             }
         }
     }
